@@ -61,13 +61,14 @@
 #define MAX_OCCUPIED_CELLS_PERCENT 60
 
 /* patterns used when sampling grid cell pixels */
-#define SAMPLING_PATTERN_SOLID     0
-#define SAMPLING_PATTERN_RING      1
+enum cell_sampling_pattern {
+    SAMPLING_PATTERN_SOLID, SAMPLING_PATTERN_RING
+};
 
 /* position for formatted description when displaying an encoded
    datamatrix as an image */
 enum description_position {
-	DESCRIPTION_BELOW, DESCRIPTION_ABOVE, DESCRIPTION_RIGHT, DESCRIPTION_LEFT
+    DESCRIPTION_BELOW, DESCRIPTION_ABOVE, DESCRIPTION_RIGHT, DESCRIPTION_LEFT
 };
 
 /* dot peen font character matrix */
