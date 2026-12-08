@@ -21,8 +21,8 @@
  *********************************************************************/
 
 
-#ifndef VISIONUTILS_HEADERS_H
-#define VISIONUTILS_HEADERS_H
+#ifndef DATAMATRIX_HEADERS_H
+#define DATAMATRIX_HEADERS_H
 
 #include <stdio.h>
 #include <string.h>
