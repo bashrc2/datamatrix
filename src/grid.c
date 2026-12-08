@@ -2,7 +2,7 @@
  * Software License Agreement (GPLv3)
  *
  *  Grid fitting functions
- *  Copyright (c) 2025, Bob Mottram
+ *  Copyright (c) 2025-2026, Bob Mottram
  *  bob@libreserver.org
  *
  *  This program is free software: you can redistribute it and/or modify
@@ -42,6 +42,152 @@ float get_cell_width(struct grid_2d * grid)
 }
 
 /**
+ * \brief samples a number of pixels for a grid cell within a thresholded image
+ *        and returns the number of white pixels in the cell
+ * \param mono_img mono binary image array
+ * \param width width of the image
+ * \param height height of the image
+ * \param x x coordinate within the image to sample around
+ * \param y y coordinate within the image to sample around
+ * \param sampling_radius the radius within which to sample
+ * \param samples the number of pixels sampled
+ * \param image_data image within which to draw for debugging purposes
+ * \param draw_cell Set to true if the cell is to be drawn for debugging
+ * \param full_sample whether to sample all cell pixels
+ * \return number of white (occupied) pixels
+ */
+static int cell_sample_solid(const unsigned char mono_img[],
+                             const int image_width, const int image_height,
+                             const int x, const int y, const int sampling_radius,
+                             int * samples,
+                             unsigned char image_data[],
+                             const bool draw_cell,
+                             const bool full_sample)
+{
+    int sample_x, sample_y, n, hits = 0;
+    int min_x = x - sampling_radius;
+    int min_y = y - sampling_radius;
+    int max_x = x + sampling_radius;
+    int max_y = y + sampling_radius;
+
+    if (min_x < 0) min_x = 0;
+    if (min_y < 0) min_y = 0;
+    if (max_x >= image_width) max_x = image_width-1;
+    if (max_y >= image_height) max_y = image_height-1;
+
+    *samples = 0;
+    for (sample_y = min_y; sample_y <= max_y; sample_y++) {
+        n = sample_y*image_width + min_x;
+        for (sample_x = min_x; sample_x <= max_x; sample_x++, n++) {
+            /* sample some pixels at this location */
+            if (mono_img[n] > 0) {
+                hits++;
+                if (draw_cell) {
+                    image_data[n*3] = 0;
+                    image_data[n*3+1] = 255;
+                    image_data[n*3+2] = 0;
+                }
+                if (!full_sample) return hits;
+            }
+            *samples = *samples + 1;
+        }
+    }
+    return hits;
+}
+
+/**
+ * \brief samples a number of pixels in a ring pattern for a grid cell within
+ *        a thresholded image and returns the number of white pixels in the
+ *        cell. Ring sampling is useful because under some illumination types
+ *        part surface markings may appear as "donuts" or "O" shapes.
+ * \param mono_img mono binary image array
+ * \param width width of the image
+ * \param height height of the image
+ * \param x x coordinate within the image to sample around
+ * \param y y coordinate within the image to sample around
+ * \param sampling_radius the radius within which to sample
+ * \param samples the number of pixels sampled
+ * \param image_data image within which to draw for debugging purposes
+ * \param draw_cell Set to true if the cell is to be drawn for debugging
+ * \param full_sample whether to sample all cell pixels
+ * \return number of white (occupied) pixels
+ */
+static int cell_sample_ring(const unsigned char mono_img[],
+                            const int image_width, const int image_height,
+                            const int x, const int y, const int sampling_radius,
+                            int * samples,
+                            unsigned char image_data[],
+                            const bool draw_cell,
+                            const bool full_sample)
+{
+    int sample_x, sample_y, n1, n2, hits = 0;
+    int tx = x - sampling_radius;
+    int ty = y - sampling_radius;
+    int bx = x + sampling_radius;
+    int by = y + sampling_radius;
+
+    /* for computational efficiency we actually sample a square shape */
+    if (tx < 0) tx = 0;
+    if (ty < 0) ty = 0;
+    if (bx >= image_width-1) bx = image_width-1;
+    if (by >= image_height-1) by = image_height-1;
+
+    *samples = 0;
+
+    /* horizontal sides of the square */
+    n1 = ty*image_width + tx;
+    n2 = by*image_width + tx;
+    for (sample_x = tx; sample_x <= bx; sample_x++, n1++, n2++) {
+        if (mono_img[n1] > 0) {
+            hits++;
+            if (draw_cell) {
+                image_data[n1*3] = 0;
+                image_data[n1*3+1] = 255;
+                image_data[n1*3+2] = 0;
+            }
+            if (!full_sample) return hits;
+        }
+        if (mono_img[n2] > 0) {
+            hits++;
+            if (draw_cell) {
+                image_data[n1*3] = 0;
+                image_data[n1*3+1] = 255;
+                image_data[n1*3+2] = 0;
+            }
+            if (!full_sample) return hits;
+        }
+        *samples = *samples + 1;
+    }
+
+    /* vertical sides of the square */
+    for (sample_y = ty; sample_y <= by; sample_y++) {
+        n1 = sample_y*image_width + tx;
+        if (mono_img[n1] > 0) {
+            hits++;
+            if (draw_cell) {
+                image_data[n1*3] = 0;
+                image_data[n1*3+1] = 255;
+                image_data[n1*3+2] = 0;
+            }
+            if (!full_sample) return hits;
+        }
+        n1 = sample_y*image_width + bx;
+        if (mono_img[n1] > 0) {
+            hits++;
+            if (draw_cell) {
+                image_data[n1*3] = 0;
+                image_data[n1*3+1] = 255;
+                image_data[n1*3+2] = 0;
+            }
+            if (!full_sample) return hits;
+        }
+        *samples = *samples + 1;
+    }
+
+    return hits;
+}
+
+/**
  * \brief returns a probability that a given perimeter side described by a
  *        line is the timing border at a given frequency
  * \param mono_img mono image array
@@ -56,6 +202,7 @@ float get_cell_width(struct grid_2d * grid)
  * \param debug set to true if in debug mode
  * \param image_data colour image array
  * \param debug_frequency set to 1 to show the pixels being checked within the colour image
+ * \param sampling pattern The cell sampling pattern, solid or ring
  * \return probability that a timing border exists at this frequency
  */
 static int get_timing_prob_side(unsigned char mono_img[],
@@ -66,42 +213,45 @@ static int get_timing_prob_side(unsigned char mono_img[],
                                 int sampling_radius,
                                 const bool debug,
                                 unsigned char image_data[],
-                                int debug_frequency)
+                                int debug_frequency,
+                                unsigned char sampling_pattern)
 {
     float dx = bx - tx;
     float dy = by - ty;
-    int i, x, y, n, expected, prob=0, samples=0;
+    int i, x, y, expected, prob=0, samples=0;
     int cell_prob, previous_cell_prob=0;
-    int xx, yy, min_x, min_y, max_x, max_y;
+    bool draw_cell;
 
     for (i = 0; i < frequency; i++) {
         expected = (i % 2) * 255;
         x = (int)(tx + (((float)i + 0.5f) * dx / (float)frequency));
         y = (int)(ty + (((float)i + 0.5f) * dy / (float)frequency));
         cell_prob = 0;
-        /* sample a few pixels around this point */
-        min_x = x - sampling_radius;
-        max_x = x + sampling_radius;
-        min_y = y - sampling_radius;
-        max_y = y + sampling_radius;
-        if (min_x < 0) min_x = 0;
-        if (max_x >= width) max_x = width-1;
-        if (min_y < 0) min_y = 0;
-        if (max_y >= height) max_y = height-1;
+
+        draw_cell = false;
+        if ((debug) && (frequency == debug_frequency)) {
+            draw_cell = true;
+        }
 
         /* sample pixels around (x,y) */
-        for (yy = min_y; yy <= max_y; yy++) {
-            n = yy*width + min_x;
-            for (xx = min_x; xx <= max_x; xx++, n++) {
-                if (mono_img[n] == expected) cell_prob++;
-                if ((debug) && (frequency == debug_frequency)) {
-                    image_data[n*3] = 0;
-                    image_data[n*3+1] = 255;
-                    image_data[n*3+2] = 0;
-                }
-                samples++;
-            }
+        if (sampling_pattern == SAMPLING_PATTERN_SOLID) {
+            cell_prob = cell_sample_solid(mono_img,
+                                          width, height,
+                                          x, y, sampling_radius,
+                                          &samples,
+                                          image_data, draw_cell,
+                                          true);
         }
+        else {
+            cell_prob = cell_sample_ring(mono_img,
+                                         width, height,
+                                         x, y, sampling_radius,
+                                         &samples,
+                                         image_data, draw_cell,
+                                         true);
+        }
+        if (expected == 0) cell_prob = samples - cell_prob;
+
         prob += cell_prob*previous_cell_prob;
         previous_cell_prob = cell_prob;
     }
@@ -173,13 +323,15 @@ static int get_timing_prob(unsigned char mono_img[],
                                     prev_corner_x, prev_corner_y,
                                     frequency1, sampling_radius,
                                     debug, image_data,
-                                    debug_frequency);
+                                    debug_frequency,
+                                    SAMPLING_PATTERN_SOLID);
     prob += get_timing_prob_side(mono_img, width, height,
                                  corner_x, corner_y,
                                  next_corner_x, next_corner_y,
                                  frequency2, sampling_radius,
                                  debug, image_data,
-                                 debug_frequency);
+                                 debug_frequency,
+                                 SAMPLING_PATTERN_SOLID);
     return prob;
 }
 
@@ -950,105 +1102,6 @@ void create_grid_from_test_pattern(const int dimension_x, const int dimension_y,
 }
 
 /**
- * \brief samples a number of pixels for a grid cell within a thresholded image
- *        and returns the number of white pixels in the cell
- * \param mono_img mono binary image array
- * \param width width of the image
- * \param height height of the image
- * \param x x coordinate within the image to sample around
- * \param y y coordinate within the image to sample around
- * \param sampling_radius the radius within which to sample
- * \return number of white (occupied) pixels
- */
-static int cell_sample_solid(const unsigned char mono_img[],
-                             const int image_width, const int image_height,
-                             const int x, const int y, const int sampling_radius)
-{
-    int sample_x, sample_y, n, hits = 0;
-    int min_x = x - sampling_radius;
-    int min_y = y - sampling_radius;
-    int max_x = x + sampling_radius;
-    int max_y = y + sampling_radius;
-
-    if (min_x < 0) min_x = 0;
-    if (min_y < 0) min_y = 0;
-    if (max_x >= image_width) max_x = image_width-1;
-    if (max_y >= image_height) max_y = image_height-1;
-
-    for (sample_y = min_y; sample_y <= max_y; sample_y++) {
-        n = sample_y*image_width + min_x;
-        for (sample_x = min_x; sample_x <= max_x; sample_x++, n++) {
-            /* sample some pixels at this location */
-            if (mono_img[n] > 0) {
-                hits++;
-                return hits;
-            }
-        }
-    }
-    return hits;
-}
-
-/**
- * \brief samples a number of pixels in a ring pattern for a grid cell within
- *        a thresholded image and returns the number of white pixels in the
- *        cell. Ring sampling is useful because under some illumination types
- *        part surface markings may appear as "donuts" or "O" shapes.
- * \param mono_img mono binary image array
- * \param width width of the image
- * \param height height of the image
- * \param x x coordinate within the image to sample around
- * \param y y coordinate within the image to sample around
- * \param sampling_radius the radius within which to sample
- * \return number of white (occupied) pixels
- */
-static int cell_sample_ring(const unsigned char mono_img[],
-                            const int image_width, const int image_height,
-                            const int x, const int y, const int sampling_radius)
-{
-    int sample_x, sample_y, n1, n2, hits = 0;
-    int tx = x - sampling_radius;
-    int ty = y - sampling_radius;
-    int bx = x + sampling_radius;
-    int by = y + sampling_radius;
-
-    /* for computational efficiency we actually sample a square shape */
-    if (tx < 0) tx = 0;
-    if (ty < 0) ty = 0;
-    if (bx >= image_width-1) bx = image_width-1;
-    if (by >= image_height-1) by = image_height-1;
-
-    /* horizontal sides of the square */
-    n1 = ty*image_width + tx;
-    n2 = by*image_width + tx;
-    for (sample_x = tx; sample_x <= bx; sample_x++, n1++, n2++) {
-        if (mono_img[n1] > 0) {
-            hits++;
-            return hits;
-        }
-        if (mono_img[n2] > 0) {
-            hits++;
-            return hits;
-        }
-    }
-
-    /* vertical sides of the square */
-    for (sample_y = ty; sample_y <= by; sample_y++) {
-        n1 = sample_y*image_width + tx;
-        if (mono_img[n1] > 0) {
-            hits++;
-            return hits;
-        }
-        n1 = sample_y*image_width + bx;
-        if (mono_img[n1] > 0) {
-            hits++;
-            return hits;
-        }
-    }
-
-    return hits;
-}
-
-/**
  * \brief create a new grid with the given dimensions
  * \param dimension_x x dimension of the grid
  * \param dimension_y y dimension of the grid
@@ -1082,7 +1135,7 @@ void create_grid(const int dimension_x, const int dimension_y,
                  const int sampling_pattern,
                  struct grid_2d * grid)
 {
-    int grid_x, grid_y, hits;
+    int grid_x, grid_y, hits, samples=0;
     int occupancy_threshold, damage_threshold;
     float horizontal_dx1, horizontal_dy1, horizontal_dx2, horizontal_dy2;
     float horizontal_x1, horizontal_y1, horizontal_x2, horizontal_y2;
@@ -1145,12 +1198,14 @@ void create_grid(const int dimension_x, const int dimension_y,
                     if (sampling_pattern == SAMPLING_PATTERN_SOLID) {
                         hits = cell_sample_solid(mono_img,
                                                  image_width, image_height,
-                                                 (int)xi, (int)yi, sampling_radius);
+                                                 (int)xi, (int)yi, sampling_radius,
+                                                 &samples, nullptr, false, false);
                     }
                     else {
                         hits = cell_sample_ring(mono_img,
                                                 image_width, image_height,
-                                                (int)xi, (int)yi, sampling_radius);
+                                                (int)xi, (int)yi, sampling_radius,
+                                                &samples, nullptr, false, false);
                     }
                     if (hits > occupancy_threshold) {
                         grid->occupancy[grid_x][grid_y] = true;
