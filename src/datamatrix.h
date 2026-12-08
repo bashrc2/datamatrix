@@ -41,13 +41,17 @@
 #define MY_DEBUG
 #endif
 
-#define GPR_MISSING_VALUE          9999
+/* #define GPR_MISSING_VALUE          9999 */
 #define PARALLEL_LINES             -2
+/*
 #define UNKNOWN_DISTANCE           999999
 #define UNKNOWN_VALUE              9999
+*/
 #define EMPTY_CHAR                 ' '
+/*
 #define NO_LINE_FIT                999998
 #define NO_OFFSET                  999997
+*/
 #define PI                         3.1415927
 #define FREQ_DIMENSION             256
 #define MAX_DECODE_LENGTH          1024
@@ -97,6 +101,10 @@
 #else
 #define assert(...) /*implementation defined*/
 #endif
+
+enum return_codes {
+	GPR_MISSING_VALUE = 9999, UNKNOWN_DISTANCE, UNKNOWN_VALUE, NO_LINE_FIT, NO_OFFSET
+};
 
 enum edge_segment_join_types {
     JOIN_NONE, JOIN_START_TO_START, JOIN_START_TO_END,
