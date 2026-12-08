@@ -324,14 +324,14 @@ static int get_timing_prob(unsigned char mono_img[],
                                     frequency1, sampling_radius,
                                     debug, image_data,
                                     debug_frequency,
-                                    SAMPLING_PATTERN_SOLID);
+                                    SAMPLING_PATTERN_RING);
     prob += get_timing_prob_side(mono_img, width, height,
                                  corner_x, corner_y,
                                  next_corner_x, next_corner_y,
                                  frequency2, sampling_radius,
                                  debug, image_data,
                                  debug_frequency,
-                                 SAMPLING_PATTERN_SOLID);
+                                 SAMPLING_PATTERN_RING);
     return prob;
 }
 
