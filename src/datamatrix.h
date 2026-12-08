@@ -66,10 +66,9 @@
 
 /* position for formatted description when displaying an encoded
    datamatrix as an image */
-#define DESCRIPTION_BELOW 0
-#define DESCRIPTION_ABOVE 1
-#define DESCRIPTION_RIGHT 2
-#define DESCRIPTION_LEFT  3
+enum description_position {
+	DESCRIPTION_BELOW, DESCRIPTION_ABOVE, DESCRIPTION_RIGHT, DESCRIPTION_LEFT
+};
 
 /* dot peen font character matrix */
 #define FONT_WIDTH  5
