@@ -47,7 +47,7 @@
 #define UNKNOWN_VALUE              9999
 #define EMPTY_CHAR                 ' '
 #define NO_LINE_FIT                999998
-#define NO_OFFSET                  999998
+#define NO_OFFSET                  999997
 #define PI                         3.1415927
 #define FREQ_DIMENSION             256
 #define MAX_DECODE_LENGTH          1024
