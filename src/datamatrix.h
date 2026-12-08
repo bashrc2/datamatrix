@@ -37,6 +37,8 @@
 
 #define DATAMATRIX_VERSION_STRING  "v1.0.0"
 
+/* If not debugging then read_datamatrix can proceed in parallel.
+   When debugging it's better to do things serially to prevent ambiguity */
 #if !defined(NDEBUG)
 #define MY_DEBUG
 #endif
@@ -94,7 +96,7 @@
 #endif
 
 enum return_codes {
-	GPR_MISSING_VALUE = 9999, UNKNOWN_DISTANCE, UNKNOWN_VALUE, NO_LINE_FIT, NO_OFFSET
+    GPR_MISSING_VALUE = 9999, UNKNOWN_DISTANCE, UNKNOWN_VALUE, NO_LINE_FIT, NO_OFFSET
 };
 
 enum edge_segment_join_types {
