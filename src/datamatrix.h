@@ -60,17 +60,6 @@
 #define MIN_OCCUPIED_CELLS_PERCENT 40
 #define MAX_OCCUPIED_CELLS_PERCENT 60
 
-/* patterns used when sampling grid cell pixels */
-enum cell_sampling_pattern {
-    SAMPLING_PATTERN_SOLID, SAMPLING_PATTERN_RING
-};
-
-/* position for formatted description when displaying an encoded
-   datamatrix as an image */
-enum description_position {
-    DESCRIPTION_BELOW, DESCRIPTION_ABOVE, DESCRIPTION_RIGHT, DESCRIPTION_LEFT
-};
-
 /* dot peen font character matrix */
 #define FONT_WIDTH  5
 #define FONT_HEIGHT 10
@@ -112,6 +101,17 @@ enum description_position {
 enum edge_segment_join_types {
     JOIN_NONE, JOIN_START_TO_START, JOIN_START_TO_END,
     JOIN_END_TO_START, JOIN_END_TO_END
+};
+
+/* patterns used when sampling grid cell pixels */
+enum cell_sampling_pattern {
+    SAMPLING_PATTERN_SOLID, SAMPLING_PATTERN_RING
+};
+
+/* position for formatted description when displaying an encoded
+   datamatrix as an image */
+enum description_position {
+    DESCRIPTION_BELOW, DESCRIPTION_ABOVE, DESCRIPTION_RIGHT, DESCRIPTION_LEFT
 };
 
 struct key_value_pair_int
