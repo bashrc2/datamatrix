@@ -25,6 +25,7 @@
 
 int tests_run = 0;
 
+/* All other unit test frameworks are bloat! */
 #define mu_assert(message, test) do { if (!(test)) return message; } while (0)
 #define mu_run_test(test) do { char *message = test(); tests_run++;     \
         if (message) return message; } while (0)
@@ -1013,6 +1014,7 @@ static char * run_mu_tests()
 void run_all_tests()
 {
     char *result = run_mu_tests();
+    printf("\n%d tests run\n", tests_run);
     if (result != 0) {
         printf("%s\n", result);
     }

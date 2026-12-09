@@ -89,12 +89,6 @@
 #define HYPOT(a,b) ((float)sqrt(SQUARE_MAG((a), (b))))
 #endif
 
-#ifdef NDEBUG
-#define assert(...) ((void)0)
-#else
-#define assert(...) /*implementation defined*/
-#endif
-
 enum return_codes {
     GPR_MISSING_VALUE = 9999, UNKNOWN_DISTANCE, UNKNOWN_VALUE, NO_LINE_FIT, NO_OFFSET
 };
