@@ -21,6 +21,7 @@
  * Supports [ANSI/HIBC](https://www.hibcc.org/wp-content/uploads/SLS-2.6-Final.pdf) health industry supplier labeling standard
  * Can generate quality metrics for verification reports
  * Parallelized with [OpenMP](https://www.openmp.org)
+ * Unit test framework by [Jira Design](https://jera.com/techinfo/jtns/jtn002)
  * No dependencies or software supply chains!
 
 ## Build

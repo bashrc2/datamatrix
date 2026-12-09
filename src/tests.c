@@ -25,7 +25,8 @@
 
 int tests_run = 0;
 
-/* All other unit test frameworks are bloat! */
+/* All other unit test frameworks are bloat!
+   Two-liner originally by Jera Design https://jera.com/techinfo/jtns/jtn002 */
 #define mu_assert(message, test) do { if (!(test)) return message; } while (0)
 #define mu_run_test(test) do { char *message = test(); tests_run++;     \
         if (message) return message; } while (0)
