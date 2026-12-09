@@ -807,7 +807,7 @@ static void complete_fixed_pattern(struct grid_2d * grid)
  *        achieves a decode
  * \param grid grid object
  */
-void rotate_grid(struct grid_2d * grid)
+void rotate_square_grid(struct grid_2d * grid)
 {
     int grid_x, grid_y, grid_y2;
 

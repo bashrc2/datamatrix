@@ -958,7 +958,7 @@ int read_datamatrix(unsigned char image_data[],
                         break;
                     }
                     /* try again with rotation */
-                    rotate_grid(&grid[try_config]);
+                    rotate_square_grid(&grid[try_config]);
                     datamatrix_decode(&grid[try_config], debug,
                                       gs1_url, thr_decode_result[try_config],
                                       human_readable);
@@ -1117,7 +1117,7 @@ int read_datamatrix(unsigned char image_data[],
                             break;
                         }
                         /* try again with rotated grid */
-                        rotate_grid(&grid[try_config]);
+                        rotate_square_grid(&grid[try_config]);
                         datamatrix_decode(&grid[try_config], debug,
                                           gs1_url, thr_decode_result[try_config],
                                           human_readable);

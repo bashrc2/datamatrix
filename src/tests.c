@@ -61,7 +61,7 @@ static void test_rotate()
     printf("Not rotated:\n");
     show_grid(&grid);
 
-    rotate_grid(&grid);
+    rotate_square_grid(&grid);
     printf("Rotated:\n");
     show_grid(&grid);
 

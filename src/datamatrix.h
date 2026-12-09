@@ -499,7 +499,7 @@ int detect_timing_pattern(unsigned char mono_img[],
                           unsigned char image_data[],
                           const int debug_frequency);
 
-void rotate_grid(struct grid_2d * grid);
+void rotate_square_grid(struct grid_2d * grid);
 
 unsigned char get_grid_occupancy_percent(const struct grid_2d * grid);
 
