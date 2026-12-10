@@ -369,7 +369,10 @@ int read_datamatrix(unsigned char image_data[],
                              resized_thresholded_width,
                              resized_thresholded_height);
         if ((any_decode(&thr_decode_result[0], max_config)) ||
-                ((high_pixels < 5) || (high_pixels > max_high_pixels_percent))) {
+                ((high_pixels < 2) || (high_pixels > max_high_pixels_percent))) {
+            if (debug) {
+                printf("Too few or too many high pixels %d\n", high_pixels);
+            }
             /* Too many high pixels */
             free(thr_image_data);
             free(thr_meanlight_image_data);
