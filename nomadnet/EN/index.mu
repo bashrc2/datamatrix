@@ -136,6 +136,12 @@ And finally install.
     --linespacing [pixels]         Line spacing for text on encoded datamatrix image
     --tests                        Run unit tests
 
+Command options may also be commented out using -/ or --/ followed by the option name. For example:
+
+    datamatrix -f examples/01.png --/debug
+
+Comments out the debug flag. This may be useful when a command has many options and you want to experiment with temporarily ignoring some of them.
+
 >> Example Encoding
 
 To generate a datamatrix pattern from some text.
