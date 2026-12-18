@@ -523,6 +523,8 @@ void * safemalloc(const size_t n);
 
 int getline2(char line[], FILE * fp);
 
+bool starts_with(char * text, const char * match);
+
 bool ends_with(char * text, const char * match);
 
 bool is_letter_lower(const char ch);

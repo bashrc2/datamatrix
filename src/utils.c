@@ -107,6 +107,23 @@ int getline2(char line[], FILE * fp)
 }
 
 /**
+ * \brief returns 0 if the given text starts with the given match
+ * \param text The string to be checked
+ * \param match The match to check for at the start of the text
+ * \return true if matched, false otherwise
+ */
+bool starts_with(char * text, const char * match)
+{
+    int i, match_len = (int)strlen(match);
+    int text_len = (int)strlen(text);
+    if (match_len > text_len) return -1;
+    for (i = 0; i < match_len; i++) {
+        if (text[i] != match[i]) return false;
+    }
+    return true;
+}
+
+/**
  * \brief returns 0 if the given text ends with the given match
  * \param text The string to be checked
  * \param match The match to check for at the end of the text
