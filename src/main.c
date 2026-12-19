@@ -194,34 +194,34 @@ int main(int argc, char* argv[])
         /* use -/option or --/option to comment out an option */
         if (strlen(argv[i]) > 2) {
             if (starts_with(argv[i], "-/") ||
-                starts_with(argv[i], "--/")) {
+                    starts_with(argv[i], "--/")) {
                 /* is this a flag option? */
                 if ((strcmp(argv[i],"--/squaremodules")==0) ||
-                    (strcmp(argv[i],"--/raw")==0) ||
-                    (strcmp(argv[i],"--/csv")==0) ||
-                    (strcmp(argv[i],"--/coords")==0) ||
-                    (strcmp(argv[i],"--/json")==0) ||
-                    (strcmp(argv[i],"--/decodejson")==0) ||
-                    (strcmp(argv[i],"--/djson")==0) ||
-                    (strcmp(argv[i],"--/yaml")==0) ||
-                    (strcmp(argv[i],"--/yml")==0) ||
-                    (strcmp(argv[i],"--/decodeyaml")==0) ||
-                    (strcmp(argv[i],"--/dyaml")==0) ||
-                    (strcmp(argv[i],"--/debug")==0) ||
-                    (strcmp(argv[i],"--/square")==0) ||
-                    (strcmp(argv[i],"--/squaredim")==0) ||
-                    (strcmp(argv[i],"--/rectangle")==0) ||
-                    (strcmp(argv[i],"--/rectangular")==0) ||
-                    (strcmp(argv[i],"-/h")==0) ||
-                    (strcmp(argv[i],"--/help")==0) ||
-                    (strcmp(argv[i],"--/histcentres")==0) ||
-                    (strcmp(argv[i],"--/histcenters")==0) ||
-                    (strcmp(argv[i],"--/modulecentres")==0) ||
-                    (strcmp(argv[i],"--/modulecenters")==0) ||
-                    (strcmp(argv[i],"--/verify")==0) ||
-                    (strcmp(argv[i],"--/quality")==0) ||
-                    (strcmp(argv[i],"--/verification")==0) ||
-                    (strcmp(argv[i],"--/tests")==0)) {
+                        (strcmp(argv[i],"--/raw")==0) ||
+                        (strcmp(argv[i],"--/csv")==0) ||
+                        (strcmp(argv[i],"--/coords")==0) ||
+                        (strcmp(argv[i],"--/json")==0) ||
+                        (strcmp(argv[i],"--/decodejson")==0) ||
+                        (strcmp(argv[i],"--/djson")==0) ||
+                        (strcmp(argv[i],"--/yaml")==0) ||
+                        (strcmp(argv[i],"--/yml")==0) ||
+                        (strcmp(argv[i],"--/decodeyaml")==0) ||
+                        (strcmp(argv[i],"--/dyaml")==0) ||
+                        (strcmp(argv[i],"--/debug")==0) ||
+                        (strcmp(argv[i],"--/square")==0) ||
+                        (strcmp(argv[i],"--/squaredim")==0) ||
+                        (strcmp(argv[i],"--/rectangle")==0) ||
+                        (strcmp(argv[i],"--/rectangular")==0) ||
+                        (strcmp(argv[i],"-/h")==0) ||
+                        (strcmp(argv[i],"--/help")==0) ||
+                        (strcmp(argv[i],"--/histcentres")==0) ||
+                        (strcmp(argv[i],"--/histcenters")==0) ||
+                        (strcmp(argv[i],"--/modulecentres")==0) ||
+                        (strcmp(argv[i],"--/modulecenters")==0) ||
+                        (strcmp(argv[i],"--/verify")==0) ||
+                        (strcmp(argv[i],"--/quality")==0) ||
+                        (strcmp(argv[i],"--/verification")==0) ||
+                        (strcmp(argv[i],"--/tests")==0)) {
                     loop_incr = 1;
                 }
                 continue;

@@ -320,7 +320,7 @@ static int get_timing_prob(unsigned char mono_img[],
 
     int prob = 0;
     for (unsigned char sampling_pattern = SAMPLING_PATTERN_SOLID;
-         sampling_pattern <= SAMPLING_PATTERN_RING; sampling_pattern++) {
+            sampling_pattern <= SAMPLING_PATTERN_RING; sampling_pattern++) {
         prob += get_timing_prob_side(mono_img, width, height,
                                      corner_x, corner_y,
                                      prev_corner_x, prev_corner_y,

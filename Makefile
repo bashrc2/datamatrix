@@ -10,6 +10,9 @@ debug:
 clean:
 	rm -f src/*.plist ${APP} *.png *.svg src/*.orig
 
+style:
+	astyle src/*.c
+
 install:
 	mkdir -p ${DESTDIR}${PREFIX}/bin
 	cp ${APP} ${DESTDIR}${PREFIX}/bin

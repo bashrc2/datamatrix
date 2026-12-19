@@ -238,7 +238,7 @@ static char * test_gs1_decode()
     mu_assert("test_gs1_decode no decode 1", (int)strlen(decode_result) > 0);
     printf("%s\n", decode_result);
     mu_assert("test_gs1_decode incorrect GS1 result 1", strcmp(decode_result,
-                  "STANDARD: GS1\nGTIN-13: 00068780000108\nCOUNTRY: GS1 US, Code 006\nGTIN CHECK DIGIT: PASS\nPACK DATE: 31 Dec 2030\nBATCH/LOT: ABC123") == 0);
+              "STANDARD: GS1\nGTIN-13: 00068780000108\nCOUNTRY: GS1 US, Code 006\nGTIN CHECK DIGIT: PASS\nPACK DATE: 31 Dec 2030\nBATCH/LOT: ABC123") == 0);
 
     free_grid(&grid);
 
@@ -251,7 +251,7 @@ static char * test_gs1_decode()
     mu_assert("test_gs1_decode no decode 2", (int)strlen(decode_result) > 0);
     printf("%s\n", decode_result);
     mu_assert("test_gs1_decode incorrect GS1 result 2", strcmp(decode_result,
-                  "https://test.domain/01/00068780000108/13/301231/10/ABC123") == 0);
+              "https://test.domain/01/00068780000108/13/301231/10/ABC123") == 0);
 
     free_grid(&grid2);
 
