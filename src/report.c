@@ -41,24 +41,25 @@
  * \param light_nm Peak light wavelength used in nanometres
  * \param light_angle_degrees Angle of illumination in degrees
  * \param footer Footer text on verification report
+ * \return 0 on success, -1 otherwise
  */
-void save_verification_report(const struct grid_2d * grid,
-                              const char address_line1[],
-                              const char address_line2[],
-                              const char address_line3[],
-                              const char phone[],
-                              const char email[],
-                              const char website[],
-                              const char grid_filename[],
-                              const char histogram_filename[],
-                              const char report_template[],
-                              const char report_filename[],
-                              const char logo_filename[],
-                              const char decode_result[],
-                              const float aperture,
-                              const int light_nm,
-                              const int light_angle_degrees,
-                              const char footer[])
+int save_verification_report(const struct grid_2d * grid,
+                             const char address_line1[],
+                             const char address_line2[],
+                             const char address_line3[],
+                             const char phone[],
+                             const char email[],
+                             const char website[],
+                             const char grid_filename[],
+                             const char histogram_filename[],
+                             const char report_template[],
+                             const char report_filename[],
+                             const char logo_filename[],
+                             const char decode_result[],
+                             const float aperture,
+                             const int light_nm,
+                             const int light_angle_degrees,
+                             const char footer[])
 {
     FILE * fp_template, * fp_report;
     char * line = nullptr;
@@ -71,14 +72,14 @@ void save_verification_report(const struct grid_2d * grid,
     if (fp_template == nullptr) {
         printf("save_verification_report: Unable to read %s, %s %d\n",
                report_template, strerror(errno), errno);
-        return;
+        return -1;
     }
 
     fp_report = fopen(report_filename, "w");
     if (fp_report == nullptr) {
         printf("save_verification_report: Unable to write %s, %s %d\n",
                report_filename, strerror(errno), errno);
-        return;
+        return -1;
     }
 
     line = (char*)safemalloc((size_t)MAX_DECODE_LENGTH * sizeof(char));
@@ -342,4 +343,5 @@ void save_verification_report(const struct grid_2d * grid,
     free(line);
     fclose(fp_template);
     fclose(fp_report);
+    return 0;
 }

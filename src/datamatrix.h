@@ -586,23 +586,23 @@ void show_quality_metrics(const struct grid_2d * grid,
 
 /* report.c */
 
-void save_verification_report(const struct grid_2d * grid,
-                              const char address_line1[],
-                              const char address_line2[],
-                              const char address_line3[],
-                              const char phone[],
-                              const char email[],
-                              const char website[],
-                              const char grid_filename[],
-                              const char histogram_filename[],
-                              const char report_template[],
-                              const char report_filename[],
-                              const char logo_filename[],
-                              const char decode_result[],
-                              const float aperture,
-                              const int light_nm,
-                              const int light_angle_degrees,
-                              const char footer[]);
+int save_verification_report(const struct grid_2d * grid,
+							 const char address_line1[],
+							 const char address_line2[],
+							 const char address_line3[],
+							 const char phone[],
+							 const char email[],
+							 const char website[],
+							 const char grid_filename[],
+							 const char histogram_filename[],
+							 const char report_template[],
+							 const char report_filename[],
+							 const char logo_filename[],
+							 const char decode_result[],
+							 const float aperture,
+							 const int light_nm,
+							 const int light_angle_degrees,
+							 const char footer[]);
 
 /* gs1_utils.c */
 

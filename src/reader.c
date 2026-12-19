@@ -138,6 +138,7 @@ int read_datamatrix(unsigned char image_data[],
     int image_bytesperpixel = image_bitsperpixel/8;
     int try_config, best_config = -1;
     bool human_readable = true;
+    bool file_error = false;
 
     /* the magic numbers
        Note that these are doubled sets so that we can also vary the
@@ -1414,23 +1415,25 @@ int read_datamatrix(unsigned char image_data[],
                                      aperture, light_nm, light_angle_degrees);
                 if (((int)strlen(report_template) > 0) &&
                         ((int)strlen(report_filename) > 0)) {
-                    save_verification_report(&grid[best_config],
-                                             address_line1,
-                                             address_line2,
-                                             address_line3,
-                                             phone,
-                                             email,
-                                             website,
-                                             output_filename,
-                                             histogram_filename,
-                                             report_template,
-                                             report_filename,
-                                             logo_filename,
-                                             thr_decode_result[best_config],
-                                             aperture,
-                                             light_nm,
-                                             light_angle_degrees,
-                                             footer);
+                    if (save_verification_report(&grid[best_config],
+                                                 address_line1,
+                                                 address_line2,
+                                                 address_line3,
+                                                 phone,
+                                                 email,
+                                                 website,
+                                                 output_filename,
+                                                 histogram_filename,
+                                                 report_template,
+                                                 report_filename,
+                                                 logo_filename,
+                                                 thr_decode_result[best_config],
+                                                 aperture,
+                                                 light_nm,
+                                                 light_angle_degrees,
+                                                 footer) != 0) {
+                        file_error = true;
+                    }
                 }
             }
             strcpy(decode_result, thr_decode_result[best_config]);
@@ -1445,7 +1448,7 @@ int read_datamatrix(unsigned char image_data[],
 
     /* free allocated memory */
     free(original_image_data);
-    if ((int)strlen(decode_result) > 0) {
+    if (((int)strlen(decode_result) > 0) && (!file_error)) {
         return 0;
     }
     return -1;
