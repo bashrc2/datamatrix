@@ -392,17 +392,18 @@ static void encode_svg_base(const unsigned char * grid,
  * \param character_width Width of each description character in pixels
  * \param line spacing Spacing between description lines in pixels
  * \param character_separation Horizontal separation between characters in pixels
+ * \return 0 on success, -1 otherwise
  */
-void encode_svg(const char * image_filename,
-                const int width, const int height,
-                const unsigned char * grid,
-                const int encode_width, const int encode_height,
-                const bool square_modules,
-                const char * description,
-                const unsigned char description_position,
-                const int character_width,
-                const int line_spacing,
-                const int character_separation)
+int encode_svg(const char * image_filename,
+               const int width, const int height,
+               const unsigned char * grid,
+               const int encode_width, const int encode_height,
+               const bool square_modules,
+               const char * description,
+               const unsigned char description_position,
+               const int character_width,
+               const int line_spacing,
+               const int character_separation)
 {
     FILE * fp_image;
     /* bounding box for the datamatrix pattern within the image */
@@ -418,7 +419,7 @@ void encode_svg(const char * image_filename,
     if (fp_image == nullptr) {
         printf("encode_svg: Unable to write %s, %s %d\n",
                image_filename, strerror(errno), errno);
-        return;
+        return -1;
     }
     fprintf(fp_image,
             "<svg height=\"%d\" width=\"%d\" xmlns=\"http://www.w3.org/2000/svg\">\n",
@@ -448,4 +449,5 @@ void encode_svg(const char * image_filename,
 
     fprintf(fp_image, "</svg>\n");
     fclose(fp_image);
+    return 0;
 }

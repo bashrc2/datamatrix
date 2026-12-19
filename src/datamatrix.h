@@ -781,16 +781,16 @@ void encode_image(unsigned char img[],
                   const int line_spacing,
                   const int character_separation);
 
-void encode_svg(const char * image_filename,
-                const int width, const int height,
-                const unsigned char * grid,
-                const int encode_width, const int encode_height,
-                const bool square_modules,
-                const char * description,
-                const unsigned char description_position,
-                const int character_width,
-                const int line_spacing,
-                const int character_separation);
+int encode_svg(const char * image_filename,
+			   const int width, const int height,
+			   const unsigned char * grid,
+			   const int encode_width, const int encode_height,
+			   const bool square_modules,
+			   const char * description,
+			   const unsigned char description_position,
+			   const int character_width,
+			   const int line_spacing,
+			   const int character_separation);
 
 /* decode_text.c */
 
