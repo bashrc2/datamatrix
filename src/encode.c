@@ -415,7 +415,11 @@ void encode_svg(const char * image_filename,
     int text_ty = -1;
 
     fp_image = fopen(image_filename, "w");
-    if (fp_image == nullptr) return;
+    if (fp_image == nullptr) {
+        printf("encode_svg: Unable to write %s, %s %d\n",
+               image_filename, strerror(errno), errno);
+        return;
+    }
     fprintf(fp_image,
             "<svg height=\"%d\" width=\"%d\" xmlns=\"http://www.w3.org/2000/svg\">\n",
             height, width);

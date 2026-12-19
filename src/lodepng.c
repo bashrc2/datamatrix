@@ -30,6 +30,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <errno.h>
 
 #if defined(_MSC_VER) && (_MSC_VER >= 1310) /*Visual Studio: A few warning types are not desired here.*/
 #pragma warning( disable : 4244 ) /*implicit conversions: not warned by gcc -Wall -Wextra and requires too much casts*/
@@ -372,7 +373,11 @@ unsigned lodepng_load_file(unsigned char** out, size_t* outsize, const char* fil
     *outsize = 0;
 
     file = fopen(filename, "rb");
-    if(!file) return 78;
+    if(!file) {
+        printf("lodepng_load_file: Unable to read %s, %s %d\n",
+               filename, strerror(errno), errno);
+        return 78;
+    }
 
     /*get filesize:*/
     fseek(file, 0, SEEK_END);
@@ -394,7 +399,11 @@ unsigned lodepng_save_file(const unsigned char* buffer, size_t buffersize, const
 {
     FILE* file;
     file = fopen(filename, "wb" );
-    if(!file) return 79;
+    if(!file) {
+        printf("lodepng_save_file: Unable to write %s, %s %d\n",
+               filename, strerror(errno), errno);
+        return 79;
+    }
     fwrite((char*)buffer, 1, buffersize, file);
     fclose(file);
     return 0;

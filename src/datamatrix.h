@@ -33,6 +33,7 @@
 #include <omp.h>
 #include <float.h>
 #include <limits.h>
+#include <errno.h>
 #include "lodepng.h"
 
 #define DATAMATRIX_VERSION_STRING  "v1.0.0"

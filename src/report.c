@@ -68,10 +68,18 @@ void save_verification_report(const struct grid_2d * grid,
     struct tm tm = *localtime(&t);
 
     fp_template = fopen(report_template, "r");
-    if (fp_template == nullptr) return;
+    if (fp_template == nullptr) {
+        printf("save_verification_report: Unable to read %s, %s %d\n",
+               report_template, strerror(errno), errno);
+        return;
+    }
 
     fp_report = fopen(report_filename, "w");
-    if (fp_report == nullptr) return;
+    if (fp_report == nullptr) {
+        printf("save_verification_report: Unable to write %s, %s %d\n",
+               report_filename, strerror(errno), errno);
+        return;
+    }
 
     line = (char*)safemalloc((size_t)MAX_DECODE_LENGTH * sizeof(char));
 
