@@ -8,7 +8,7 @@ debug:
 	gcc -Wall -Wconversion -std=c23 -pedantic -g -o ${APP} -Isrc src/*.c -lm -fopenmp -frandom-seed=src/main.c
 
 clean:
-	rm -f src/*.plist ${APP} *.png *.svg src/*.orig
+	rm -f src/*.plist ${APP} *.png *.svg src/*.orig *.aux *.out *.gz *.pdf *.log
 
 style:
 	astyle src/*.c

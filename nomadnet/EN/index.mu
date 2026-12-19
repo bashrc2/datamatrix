@@ -260,6 +260,8 @@ These reports are in `_`[LaTeX`https://en.wikipedia.org/wiki/LaTeX]`_ format, an
 
     datamatrix -f examples/01.png --report myreport.tex --address1 "Address line 1" --address2 "Address line 2" --address3 "Address line 3" --phone "123456789" --email "myemail@address" --web "https://mywebsite" --logo mylogo.png -o detection.png --hist histogram.png
 
+If you need to convert to PDF format then applications such as `_`[TeXstudio`https://texstudio.org]`_ can do that.
+
 >> Testing
 
 Unit tests may be run with:

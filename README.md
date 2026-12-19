@@ -331,6 +331,8 @@ datamatrix -f examples/01.png --report myreport.tex --address1 "Address line 1" 
 
 <img src="https://gitlab.com/bashrc2/datamatrix/-/raw/main/img/report.png" width="50%" alt="Datamatrix verification report"/>
 
+If you need to convert to PDF format then applications such as [TeXstudio](https://texstudio.org) can do that.
+
 ## Testing
 
 Unit tests may be run with:
