@@ -80,10 +80,12 @@ static int encode_datamatrix_to_image(char * image_filename,
                      description_position,
                      character_width,
                      line_spacing, character_separation);
-        write_png_file(image_filename,
-                       encode_image_width, encode_image_height, 24,
-                       encode_image_data);
-
+        if (!write_png_file(image_filename,
+                            encode_image_width, encode_image_height, 24,
+                            encode_image_data)) {
+            free(grid);
+            return -1;
+        }
         free(grid);
     }
     else if (ends_with(image_filename, ".svg")) {

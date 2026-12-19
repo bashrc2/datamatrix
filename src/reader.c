@@ -993,14 +993,16 @@ int read_datamatrix(unsigned char image_data[],
             if ((any_decode(&thr_decode_result[0], max_config)) ||
                     (test_specific_config_settings)) {
                 if (verify) {
-                    calculate_quality_metrics(&grid[try_config],
-                                              original_image_data,
-                                              thr_original_meanlight_image_data,
-                                              image_width, image_height,
-                                              image_bitsperpixel,
-                                              histogram_module_centres,
-                                              histogram_filename,
-                                              cell_shape_filename);
+                    if (calculate_quality_metrics(&grid[try_config],
+                                                  original_image_data,
+                                                  thr_original_meanlight_image_data,
+                                                  image_width, image_height,
+                                                  image_bitsperpixel,
+                                                  histogram_module_centres,
+                                                  histogram_filename,
+                                                  cell_shape_filename) != 0) {
+                        file_error = true;
+                    }
                 }
                 free_line_segments(&segments[try_config]);
                 free(thr_image_data);
@@ -1347,14 +1349,16 @@ int read_datamatrix(unsigned char image_data[],
             if (any_decode(&thr_decode_result[0], max_config)) {
                 /* decode achieved */
                 if (verify) {
-                    calculate_quality_metrics(&grid[try_config],
-                                              original_image_data,
-                                              thr_original_meanlight_image_data,
-                                              image_width, image_height,
-                                              image_bitsperpixel,
-                                              histogram_module_centres,
-                                              histogram_filename,
-                                              cell_shape_filename);
+                    if (calculate_quality_metrics(&grid[try_config],
+                                                  original_image_data,
+                                                  thr_original_meanlight_image_data,
+                                                  image_width, image_height,
+                                                  image_bitsperpixel,
+                                                  histogram_module_centres,
+                                                  histogram_filename,
+                                                  cell_shape_filename) != 0) {
+                        file_error = true;
+                    }
                 }
                 free_line_segments(&segments[try_config]);
                 free(thr_image_data);
@@ -1374,14 +1378,16 @@ int read_datamatrix(unsigned char image_data[],
         /* quality metrics */
         if ((int)strlen(thr_decode_result[try_config]) > 0) {
             if (verify) {
-                calculate_quality_metrics(&grid[try_config],
-                                          original_image_data,
-                                          thr_original_meanlight_image_data,
-                                          image_width, image_height,
-                                          image_bitsperpixel,
-                                          histogram_module_centres,
-                                          histogram_filename,
-                                          cell_shape_filename);
+                if (calculate_quality_metrics(&grid[try_config],
+                                              original_image_data,
+                                              thr_original_meanlight_image_data,
+                                              image_width, image_height,
+                                              image_bitsperpixel,
+                                              histogram_module_centres,
+                                              histogram_filename,
+                                              cell_shape_filename) != 0) {
+                    file_error = true;
+                }
             }
         }
 

@@ -945,9 +945,12 @@ int main(int argc, char* argv[])
         resized_image_data = nullptr;
 
         if (debug) {
-            write_png_file("debug_01_resize.png", image_width_int, image_height_int,
-                           24, image_data);
-            printf("Resized resolution: %dx%d\n", image_width_int, image_height_int);
+            if (write_png_file("debug_01_resize.png",
+                               image_width_int, image_height_int,
+                               24, image_data)) {
+                printf("Resized resolution: %dx%d\n",
+                       image_width_int, image_height_int);
+            }
         }
     }
 

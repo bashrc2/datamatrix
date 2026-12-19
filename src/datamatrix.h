@@ -567,14 +567,14 @@ bool contract_perimeter_sides(const unsigned char mono_img[],
 
 unsigned char overall_quality_grade(const struct grid_2d * grid);
 
-void calculate_quality_metrics(struct grid_2d * grid,
-                               const unsigned char image_data[],
-                               const unsigned char thresholded_image_data[],
-                               const int image_width, const int image_height,
-                               const int image_bitsperpixel,
-                               const unsigned char histogram_module_centres,
-                               const char histogram_filename[],
-                               const char cell_shape_filename[]);
+int calculate_quality_metrics(struct grid_2d * grid,
+							  const unsigned char image_data[],
+							  const unsigned char thresholded_image_data[],
+							  const int image_width, const int image_height,
+							  const int image_bitsperpixel,
+							  const unsigned char histogram_module_centres,
+							  const char histogram_filename[],
+							  const char cell_shape_filename[]);
 
 void show_quality_metrics(const struct grid_2d * grid,
                           const bool csv,

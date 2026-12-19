@@ -61,16 +61,17 @@ static bool point_in_quiet_zone(const struct grid_2d * grid,
  * \param b blue
  * \param module_centres Sample only the module centres
  * \param filename filename for the histogram image
+ * \return 0 on success, -1 otherwise
  */
-static void save_reflectance_histogram(const unsigned char image_data[],
-                                       const int image_width, const int image_height,
-                                       const int image_bitsperpixel,
-                                       const struct grid_2d * grid,
-                                       const int histogram_image_width,
-                                       const int histogram_image_height,
-                                       const int r, const int g, const int b,
-                                       const unsigned char module_centres,
-                                       const char * filename)
+static int save_reflectance_histogram(const unsigned char image_data[],
+                                      const int image_width, const int image_height,
+                                      const int image_bitsperpixel,
+                                      const struct grid_2d * grid,
+                                      const int histogram_image_width,
+                                      const int histogram_image_height,
+                                      const int r, const int g, const int b,
+                                      const unsigned char module_centres,
+                                      const char * filename)
 {
     const int border_percent = 5;
     const int sampling_radius = 2;
@@ -256,10 +257,14 @@ static void save_reflectance_histogram(const unsigned char image_data[],
               axes_r, axes_g, axes_b);
 
     /* save PNG file */
-    write_png_file(filename,
-                   histogram_image_width, histogram_image_height, 24,
-                   histogram_image);
+    if (!write_png_file(filename,
+                        histogram_image_width, histogram_image_height, 24,
+                        histogram_image)) {
+        free(histogram_image);
+        return -1;
+    }
     free(histogram_image);
+    return 0;
 }
 
 /**
@@ -493,14 +498,15 @@ static void grid_cell_shape_test_cell(const unsigned char thresholded_image_data
  * \param cell_shape_image_height height of the cell shape image
  * \param cell_shape_bitsperpixel Number of bits per pixel in the cell shape image
  * \param filename filename to save as
+ * \return 0 on success, -1 otherwise
  */
-static void save_grid_cell_shape(struct grid_2d * grid,
-                                 const unsigned char thresholded_image_data[],
-                                 const int image_width, const int image_height,
-                                 const int image_bitsperpixel,
-                                 const int cell_shape_image_width,
-                                 const int cell_shape_image_height,
-                                 const char filename[])
+static int save_grid_cell_shape(struct grid_2d * grid,
+                                const unsigned char thresholded_image_data[],
+                                const int image_width, const int image_height,
+                                const int image_bitsperpixel,
+                                const int cell_shape_image_width,
+                                const int cell_shape_image_height,
+                                const char filename[])
 {
     const int cell_shape_bitsperpixel = 24;
     float xi, yi, grid_pos_x, grid_pos_y;
@@ -514,7 +520,7 @@ static void save_grid_cell_shape(struct grid_2d * grid,
     int no_of_pixels = 0;
     int cell_fill = 0;
 
-    if ((int)strlen(filename) == 0) return;
+    if ((int)strlen(filename) == 0) return -1;
 
     /* create the image */
     unsigned char * cell_shape_image =
@@ -627,10 +633,14 @@ static void save_grid_cell_shape(struct grid_2d * grid,
     }
 
     /* save PNG file */
-    write_png_file(filename,
-                   cell_shape_image_width, cell_shape_image_height,
-                   cell_shape_bitsperpixel, cell_shape_image);
+    if (!write_png_file(filename,
+                        cell_shape_image_width, cell_shape_image_height,
+                        cell_shape_bitsperpixel, cell_shape_image)) {
+        free(cell_shape_image);
+        return -1;
+    }
     free(cell_shape_image);
+    return 0;
 }
 
 /**
@@ -1104,15 +1114,16 @@ static void quality_metric_angle_of_distortion(struct grid_2d * grid)
  * \param histogram_module_centres sample only the module centres to produce the histogram
  * \param histogram_filename optionally save a reflectance histogram
  * \param cell_shape_filename optional cell shape image
+ * \return 0 on success, -1 otherwise
  */
-void calculate_quality_metrics(struct grid_2d * grid,
-                               const unsigned char image_data[],
-                               const unsigned char thresholded_image_data[],
-                               const int image_width, const int image_height,
-                               const int image_bitsperpixel,
-                               const unsigned char histogram_module_centres,
-                               const char histogram_filename[],
-                               const char cell_shape_filename[])
+int calculate_quality_metrics(struct grid_2d * grid,
+                              const unsigned char image_data[],
+                              const unsigned char thresholded_image_data[],
+                              const int image_width, const int image_height,
+                              const int image_bitsperpixel,
+                              const unsigned char histogram_module_centres,
+                              const char histogram_filename[],
+                              const char cell_shape_filename[])
 {
     calculate_quiet_zone(grid);
     quality_metric_angle_of_distortion(grid);
@@ -1179,23 +1190,25 @@ void calculate_quality_metrics(struct grid_2d * grid,
     }
 
     if ((int)strlen(histogram_filename) > 0) {
-        save_reflectance_histogram(image_data,
-                                   image_width, image_height,
-                                   image_bitsperpixel,
-                                   grid, 800, 600, 0,0,0,
-                                   histogram_module_centres,
-                                   histogram_filename);
+        if (save_reflectance_histogram(image_data,
+                                       image_width, image_height,
+                                       image_bitsperpixel,
+                                       grid, 800, 600, 0,0,0,
+                                       histogram_module_centres,
+                                       histogram_filename) != 0) {
+            return -1;
+        }
     }
 
     int cell_shape_image_width = image_width;
     int cell_shape_image_height = image_width;
-    save_grid_cell_shape(grid,
-                         thresholded_image_data,
-                         image_width, image_height,
-                         image_bitsperpixel,
-                         cell_shape_image_width,
-                         cell_shape_image_height,
-                         cell_shape_filename);
+    return save_grid_cell_shape(grid,
+                                thresholded_image_data,
+                                image_width, image_height,
+                                image_bitsperpixel,
+                                cell_shape_image_width,
+                                cell_shape_image_height,
+                                cell_shape_filename);
 }
 
 /**
